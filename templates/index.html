@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENEX - Experimental Design Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-flask"></i> SENEX</h1>
+                <p>Scientific Experiment Design & Analysis</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Experiment Design Panel -->
+            <div class="panel experiment-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-cogs"></i> Experiment Design</h2>
+                    <div class="panel-actions">
+                        <button id="saveBtn" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Project
+                        </button>
+                        <button id="loadBtn" class="btn btn-secondary">
+                            <i class="fas fa-folder-open"></i> Load Project
+                        </button>
+                    </div>
+                </div>
+
+                <div class="experiment-grid">
+                    <!-- Droplet Size Control -->
+                    <div class="control-group">
+                        <label for="dropletSizeSlider">
+                            <i class="fas fa-tint"></i> Droplet Size
+                            <span id="dropletSizeValue" class="value-display">5.0 pL</span>
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="dropletSizeSlider" min="1" max="20" step="0.1" value="5">
+                            <div class="slider-labels">
+                                <span>1 pL</span>
+                                <span>20 pL</span>
+                            </div>
+                        </div>
+                        <div class="visual-feedback">
+                            <div class="droplet-visual" id="dropletVisual"></div>
+                        </div>
+                    </div>
+
+                    <!-- E. coli Residence Control -->
+                    <div class="control-group">
+                        <label for="eColiResidenceSlider">
+                            <i class="fas fa-bacteria"></i> E. coli Residence
+                            <span id="eColiResidenceValue" class="value-display">0.3</span>
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="eColiResidenceSlider" min="0.1" max="2.0" step="0.1" value="0.3">
+                            <div class="slider-labels">
+                                <span>0.1</span>
+                                <span>2.0</span>
+                            </div>
+                        </div>
+                        <div class="concentration-display">
+                            <span class="concentration-label">Required E. coli concentration:</span>
+                            <span id="eColiConcentration" class="concentration-value">Calculating...</span>
+                        </div>
+                    </div>
+
+                    <!-- Bead Residence Control -->
+                    <div class="control-group">
+                        <label for="beadResidenceSlider">
+                            <i class="fas fa-circle"></i> Bead Residence
+                            <span id="beadResidenceValue" class="value-display">0.3</span>
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="beadResidenceSlider" min="0" max="5" step="0.1" value="0.3">
+                            <div class="slider-labels">
+                                <span>0</span>
+                                <span>5</span>
+                            </div>
+                        </div>
+                        <div class="concentration-display">
+                            <span class="concentration-label">Required bead concentration:</span>
+                            <span id="beadConcentration" class="concentration-value">Calculating...</span>
+                        </div>
+                        <div id="beadWarning" class="warning-message" style="display: none;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Warning: Bead concentration exceeds practical limit (1×10⁹ beads/mL)</span>
+                        </div>
+                    </div>
+
+                    <!-- Target E. coli Count -->
+                    <div class="control-group">
+                        <label for="targetCountSlider">
+                            <i class="fas fa-search"></i> Target E. coli to Screen
+                            <span id="targetCountValue" class="value-display">1,000</span>
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="targetCountSlider" min="0" max="100" step="1" value="30">
+                            <div class="slider-labels">
+                                <span>100</span>
+                                <span>100M</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="panel results-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-chart-bar"></i> Experiment Results</h2>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Total Volume</h3>
+                            <p id="totalVolume" class="result-value">Calculating...</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-bacteria"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>E. coli Volume</h3>
+                            <p id="eColiVolume" class="result-value">Calculating...</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Bead Volume</h3>
+                            <p id="beadVolume" class="result-value">Calculating...</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Total Droplets</h3>
+                            <p id="totalDroplets" class="result-value">Calculating...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mixing-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Note: E. coli and bead solutions will be mixed in a 1:1 ratio before droplet generation.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Project Management Modal -->
+        <div id="projectModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Project Management</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="saveProjectForm" class="form-group" style="display: none;">
+                        <label for="projectName">Project Name:</label>
+                        <input type="text" id="projectName" placeholder="Enter project name">
+                        <button id="confirmSaveBtn" class="btn btn-primary">Save Project</button>
+                    </div>
+                    
+                    <div id="loadProjectList" class="project-list" style="display: none;">
+                        <h4>Saved Projects:</h4>
+                        <div id="projectList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

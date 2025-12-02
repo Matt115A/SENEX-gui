@@ -1,0 +1,10 @@
+{
+  "name": "Test Project",
+  "timestamp": "20250831_080733",
+  "experiment_data": {
+    "droplet_size_pl": 5.0,
+    "e_coli_residence": 0.3,
+    "bead_residence": 0.3,
+    "target_e_coli_count": 1000
+  }
+}
