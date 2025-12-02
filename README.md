@@ -1,25 +1,10 @@
-# SENEX - Scientific Experiment Design & Analysis Tool
+# SENEX - GUI for the theoreticians
 
-A modern web-based application for designing and analyzing experimental data, specifically focused on E. coli dilution experiments with droplet microfluidics.
+A big secret until I explain what SENEX is :) 
 
 ## Features
 
-### 🧪 Experiment Design
-- **Droplet Size Control**: Interactive slider (1-20 pL) with visual feedback
-- **E. coli Residence**: Poisson distribution calculations for target cell counts
-- **Bead Residence**: Concentration calculations for bead loading
-- **Volume Calculator**: Automatic calculation of required volumes for target screening
-
-### 💾 Project Management
-- **Save/Load Projects**: Persistent storage of experimental designs
-- **JSON-based Storage**: Human-readable project files
-- **Project History**: Timestamped project versions
-
-### 🎨 Modern Interface
-- **Responsive Design**: Works on desktop and mobile devices
-- **Real-time Updates**: Live calculation updates as parameters change
-- **Visual Feedback**: Animated droplet visualization and result cards
-- **Beautiful UI**: Modern gradients and smooth animations
+Meh
 
 ## Installation
 
@@ -133,22 +118,8 @@ SENEX-GUI/
 - `GET /api/projects/<filename>`: Load a specific project
 - `DELETE /api/projects/<filename>`: Delete a project
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## Support
-
-For questions or issues, please open an issue on the GitHub repository or contact the development team.
-
 ---
-
-**SENEX** - Making experimental design accessible and beautiful.
